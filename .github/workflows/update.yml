@@ -1,0 +1,78 @@
+name: 更新地图轮换数据并部署页面
+
+# 每小时整点（UTC）自动运行一次，也支持手动触发。
+# 说明：GitHub 的定时任务可能因平台负载有几分钟延迟，属正常现象。
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_maps.py'
+      - '.github/workflows/update.yml'
+      - 'docs/**'
+      - 'requirements.txt'
+
+# 显式声明所需权限，避免依赖仓库默认设置：
+#   contents: write -> 提交生成的数据文件
+#   pages: write    -> 部署 GitHub Pages
+#   id-token: write -> deploy-pages 的 OIDC 认证
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hypixel-map-tracker-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v7.0.1
+
+      - name: 设置 Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: 安装依赖
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: 抓取并生成 API 数据
+        run: python scripts/update_maps.py
+
+      - name: 同步数据到页面目录
+        run: cp api/maps.json docs/maps.json
+
+      - name: 提交数据更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api/maps.json docs/maps.json
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交。"
+          else
+            STAMP="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "chore: 自动更新地图轮换数据 [$STAMP]"
+            git push
+          fi
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v6.0.0
+
+      - name: 上传页面产物
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: docs
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1

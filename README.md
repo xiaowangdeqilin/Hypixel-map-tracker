@@ -1,0 +1,165 @@
+# Hypixel Map Tracker
+
+一个自动更新的 **Hypixel Bed Wars / SkyWars 地图轮换数据源**。它从 Hypixel 官方论坛的两个地图轮换日志帖子抓取数据，生成格式化的 JSON API，并通过 GitHub Actions 每小时自动更新，同时部署一个可视化的 GitHub Pages 页面。
+
+## 功能特性
+
+- ✅ **数据源**：基于两个官方帖子，标记每张地图**当前是否可用**
+  - [Bed Wars Map Rotation Log](https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/)
+  - [SkyWars Map Rotation Log](https://hypixel.net/threads/skywars-map-rotation-log.4441814/)
+- ✅ **格式化 API**：`api/maps.json`，可用地图排在上方，按游戏分区（Bed Wars / SkyWars）
+- ✅ **每小时自动更新**：GitHub Actions `schedule` 定时触发，无需人工干预
+- ✅ **GitHub Pages 页面**：可视化展示，支持标签切换与地图搜索
+- ✅ **健壮性**：抓取失败时不会覆盖已有数据；使用最新版本的 Actions，无过时版本提示
+
+## 在线访问
+
+| 资源 | 地址 |
+| --- | --- |
+| 展示页面 | https://xiaowangdeqilin.github.io/Hypixel-map-tracker/ |
+| 格式化 API (JSON) | https://xiaowangdeqilin.github.io/Hypixel-map-tracker/maps.json |
+| API 源文件（仓库内） | [`api/maps.json`](api/maps.json) |
+
+> 若页面尚未显示，请按下方「启用 GitHub Pages」步骤确认 Pages 构建来源已设置为 **GitHub Actions**。
+
+## 数据判定规则
+
+| 状态 | 判定依据 |
+| --- | --- |
+| `available: true`（当前可用） | 地图出现在官方置顶帖的 **Current Rotation** 表格中 |
+| `available: false`（当前不可用） | 地图曾出现在 **Map Rotation** 变更日志（Entering / Leaving Rotation）中，但不在当前轮换表里 |
+
+排序规则：**可用地图优先显示在上方**，其次按地图名称字母序排列。
+
+## API 格式
+
+`api/maps.json` 结构如下：
+
+```json
+{
+  "meta": {
+    "generated_at": "2026-12-02T00:43:09Z",
+    "description": "Hypixel Bed Wars / SkyWars 地图轮换状态数据源",
+    "sources": {
+      "bedwars": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",
+      "skywars": "https://hypixel.net/threads/skywars-map-rotation-log.4441814/"
+    },
+    "legend": { "...": "字段说明" }
+  },
+  "games": [
+    {
+      "id": "bedwars",
+      "name": "Bed Wars",
+      "source": "https://hypixel.net/threads/...4441812/",
+      "total": 225,
+      "available_count": 56,
+      "maps": [
+        {
+          "name": "Aetius",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        }
+      ]
+    }
+  ]
+}
+```
+
+字段说明：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `meta.generated_at` | string | 数据生成时间（UTC，ISO 8601） |
+| `games[].id` | string | 游戏标识：`bedwars` / `skywars` |
+| `games[].name` | string | 游戏显示名称 |
+| `games[].total` | number | 收录地图总数（含历史） |
+| `games[].available_count` | number | 当前可用地图数量 |
+| `games[].maps[].name` | string | 地图名称 |
+| `games[].maps[].available` | boolean | 当前是否可用（置顶轮换表中） |
+| `games[].maps[].mode` | string / null | 地图模式分类（如 `4 Teams (Long & Tactical)`），历史地图为 `null` |
+| `games[].maps[].tag` | string / null | 地图标记原值（`NEW` / `EASTER` / `SUMMER` / `HALLOWEEN` / `CHRISTMAS` / `LUNAR_NEW_YEAR` / `NONE`） |
+| `games[].maps[].tag_label` | string / null | 标记的中文说明 |
+
+## 工作原理
+
+```
+Hypixel 官方论坛（Bed Wars / SkyWars 轮换日志，各 13 页）
+        │  每小时抓取
+        ▼
+scripts/update_maps.py
+        │  解析 Current Rotation + Entering/Leaving 变更日志
+        ▼
+api/maps.json  ──同步──▶  docs/maps.json
+        │                       │
+        │ 自动提交              │ 页面读取
+        ▼                       ▼
+  GitHub 仓库              GitHub Pages 页面
+```
+
+1. `scripts/update_maps.py` 抓取两个帖子的全部页面（自动识别页数，带重试与浏览器 UA）。
+2. 解析置顶主帖的当前轮换表格，标记 `available: true`；解析全部变更日志补充历史地图，标记 `available: false`。
+3. 生成 `api/maps.json`，并同步一份到 `docs/maps.json` 供页面加载。
+4. GitHub Actions 提交数据变更并部署 `docs/` 目录到 GitHub Pages。
+
+## 自动更新
+
+工作流文件：[`.github/workflows/update.yml`](.github/workflows/update.yml)
+
+- **触发方式**
+  - 定时任务：每小时整点（UTC）自动运行一次（`cron: '0 * * * *'`）
+  - 手动触发：在仓库 **Actions** 页面点击 **Run workflow**
+  - 推送相关文件到 `main` 分支时触发
+- **权限**：`contents: write`（提交数据）、`pages: write` + `id-token: write`（部署页面）
+- **Actions 版本**：全部使用当前最新正式版，避免出现「版本过旧 / Node 版本弃用」提示
+
+| Action | 版本 |
+| --- | --- |
+| `actions/checkout` | v7.0.1 |
+| `actions/setup-python` | v7.1.0 |
+| `actions/configure-pages` | v6.0.0 |
+| `actions/upload-pages-artifact` | v5.0.0 |
+| `actions/deploy-pages` | v5.0.1 |
+
+> 说明：GitHub 的定时任务在平台高负载时可能延迟数分钟，属正常现象。若仓库连续 60 天无活动，GitHub 可能会暂停定时任务，此时手动触发一次即可恢复。
+
+## 启用 GitHub Pages
+
+首次使用需在仓库设置中确认 Pages 构建来源：
+
+1. 打开仓库 **Settings → Pages**
+2. 在 **Build and deployment → Source** 中选择 **GitHub Actions**
+3. 在 **Actions** 页面运行一次 **「更新地图轮换数据并部署页面」** 工作流
+
+完成后即可通过 https://xiaowangdeqilin.github.io/Hypixel-map-tracker/ 访问。
+
+## 本地运行
+
+```bash
+# 安装依赖
+pip install -r requirements.txt
+
+# 生成数据（写入 api/maps.json）
+python scripts/update_maps.py
+
+# 本地查看页面：在 docs/ 目录启动一个静态服务器
+cd docs && python -m http.server 8000
+# 浏览器打开 http://localhost:8000/
+```
+
+> 本地沙箱环境若遇到 SSL 证书校验问题，可使用 `SSL_VERIFY=0 python scripts/update_maps.py` 临时关闭校验。CI 环境默认开启校验。
+
+## 目录结构
+
+```
+.
+├── .github/workflows/update.yml   # 每小时自动更新 + 部署工作流
+├── scripts/update_maps.py         # 抓取与解析脚本
+├── api/maps.json                  # 格式化 API 数据源
+├── docs/
+│   ├── index.html                 # GitHub Pages 展示页面
+│   └── maps.json                  # 页面使用的 API 副本（自动同步）
+├── requirements.txt               # Python 依赖
+└── README.md
+```

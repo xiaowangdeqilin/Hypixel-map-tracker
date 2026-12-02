@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Hypixel 地图轮换数据源生成器
+
+从 Hypixel 官方论坛的两个地图轮换日志帖子抓取数据：
+  - Bed Wars : https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/
+  - SkyWars  : https://hypixel.net/threads/skywars-map-rotation-log.4441814/
+
+判定规则：
+  - 「当前可用」= 出现在置顶主帖「Current Rotation」表格中的地图
+  - 「当前不可用」= 曾出现在「Map Rotation」变更日志（Entering / Leaving）中，
+    但不在当前轮换表里的地图
+
+输出：api/maps.json —— 格式化 JSON API
+  - 可用地图排在上方（available=true 优先，再按名称排序）
+  - 顶层 games 顺序为 bedwars、skywars，便于页面分区展示
+
+安全性：
+  - 只有当两个游戏都成功解析、且当前轮换表非空时才会覆盖已有数据，
+    避免某次抓取失败导致 API 被清空。
+  - 本脚本不包含任何 token / 密钥；CI 使用 GitHub 内置 GITHUB_TOKEN。
+"""
+
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+from bs4 import BeautifulSoup
+
+# --------------------------------------------------------------------------- #
+# 配置
+# --------------------------------------------------------------------------- #
+
+SOURCES = {
+    "bedwars": {
+        "name": "Bed Wars",
+        "url": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",
+    },
+    "skywars": {
+        "name": "SkyWars",
+        "url": "https://hypixel.net/threads/skywars-map-rotation-log.4441814/",
+    },
+}
+
+# 尝试匹配 hypixel 论坛对脚本UA的拦截：使用真实浏览器 UA
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+HEADERS = {
+    "User-Agent": USER_AGENT,
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
+
+REQUEST_TIMEOUT = 40      # 单次请求超时（秒）
+RETRIES = 3               # 失败重试次数
+PAGE_SLEEP = 0.35         # 翻页间隔（秒），对论坛友好
+MAX_PAGES_LIMIT = 60      # 页数上限保护
+
+# 地图标记图片后缀 -> 标签
+TAG_LABELS = {
+    "NONE": "普通",
+    "NEW": "新地图",
+    "EASTER": "复活节",
+    "SUMMER": "夏季",
+    "HALLOWEEN": "万圣节",
+    "CHRISTMAS": "圣诞",
+    "LUNAR_NEW_YEAR": "春节",
+}
+
+ZERO_WIDTH = "\u200b"
+
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_FILE = ROOT / "api" / "maps.json"
+
+# 本地/特殊环境可通过 SSL_VERIFY=0 关闭证书校验；CI 默认开启校验。
+SSL_VERIFY = os.environ.get("SSL_VERIFY", "1") != "0"
+
+
+# --------------------------------------------------------------------------- #
+# 抓取
+# --------------------------------------------------------------------------- #
+
+def fetch_html(session: requests.Session, url: str) -> str:
+    """抓取单个页面，失败时重试。返回 HTML 文本。"""
+    last_error = None
+    for attempt in range(1, RETRIES + 1):
+        try:
+            resp = session.get(
+                url, headers=HEADERS, timeout=REQUEST_TIMEOUT, verify=SSL_VERIFY
+            )
+            if resp.status_code == 200:
+                text = resp.text
+                # Cloudflare 拦截页特征
+                if "Cloudflare" in text[:2000] or "Attention Required" in text[:2000]:
+                    raise RuntimeError("被 Cloudflare 拦截")
+                return text
+            last_error = RuntimeError(f"HTTP {resp.status_code}")
+        except Exception as exc:  # noqa: BLE001 - 需要捕获所有网络异常以重试
+            last_error = exc
+        if attempt < RETRIES:
+            time.sleep(1.5 * attempt)
+    raise RuntimeError(f"抓取失败 {url}: {last_error}")
+
+
+def detect_max_pages(first_html: str) -> int:
+    """从页面中的分页链接推断总页数。"""
+    numbers = [
+        int(n)
+        for n in re.findall(r"/page-(\d+)", first_html)
+        if n.isdigit()
+    ]
+    return max([1] + numbers)
+
+
+# --------------------------------------------------------------------------- #
+# 解析
+# --------------------------------------------------------------------------- #
+
+def clean_text(text: str) -> str:
+    """清理单元格文本：去零宽空格、压缩空白。"""
+    text = text.replace(ZERO_WIDTH, "")
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+
+def cell_info(cell) -> tuple:
+    """从一个地图单元格中提取 (地图名, 标记tag)。"""
+    # 移除脚本/样式节点，避免其文本内容混入地图名
+    for node in cell.select("script, style"):
+        node.decompose()
+    name = clean_text(cell.get_text(" ", strip=True))
+
+    tag = "NONE"
+    for img in cell.select("img.bbImage, div.bbImageWrapper"):
+        src = img.get("data-src") or img.get("src") or img.get("title") or ""
+        match = re.search(r"\.([A-Z_]+)\.png", src)
+        if match:
+            tag = match.group(1)
+            break
+    return name, tag
+
+
+def parse_current_table(post_soup) -> list:
+    """解析置顶主帖的 Current Rotation 表格。
+
+    返回 [(mode_name, [(map_name, tag), ...]), ...]，按表格列展开。
+    """
+    result = []
+    for table in post_soup.select("table"):
+        rows = table.select("tr")
+        if not rows:
+            continue
+        headers = [clean_text(c.get_text(" ", strip=True)) for c in rows[0].select("td, th")]
+        if not headers or "Rotation" in " ".join(headers):
+            # 跳过变更日志表（Entering/Leaving Rotation）
+            continue
+        for idx, header in enumerate(headers):
+            maps = []
+            for row in rows[1:]:
+                cells = row.select("td")
+                if idx >= len(cells):
+                    continue
+                name, tag = cell_info(cells[idx])
+                if name:
+                    maps.append((name, tag))
+            if maps:
+                result.append((header, maps))
+        # 当前轮换表通常只有一张，取第一张有效表即可
+        if result:
+            break
+    return result
+
+
+def parse_change_log(post_soup) -> tuple:
+    """解析变更日志表格，返回 (entering列表, leaving列表)。"""
+    entering, leaving = [], []
+    for table in post_soup.select("table"):
+        rows = table.select("tr")
+        if not rows:
+            continue
+        header = clean_text(rows[0].get_text(" ", strip=True))
+        if "Entering Rotation" not in header:
+            continue
+        for row in rows[1:]:
+            cells = [clean_text(c.get_text(" ", strip=True)) for c in row.select("td")]
+            if len(cells) >= 1 and cells[0]:
+                entering.append(cells[0])
+            if len(cells) >= 2 and cells[1]:
+                leaving.append(cells[1])
+    return entering, leaving
+
+
+def parse_game(game_id: str, cfg: dict, session: requests.Session) -> dict:
+    """抓取并解析单个游戏的全部数据。"""
+    base_url = cfg["url"]
+    first_html = fetch_html(session, base_url)
+    max_pages = detect_max_pages(first_html)
+    max_pages = min(max_pages, MAX_PAGES_LIMIT)
+
+    pages_html = [first_html]
+    for page in range(2, max_pages + 1):
+        pages_html.append(fetch_html(session, f"{base_url}page-{page}/"))
+        time.sleep(PAGE_SLEEP)
+
+    soup_pages = [BeautifulSoup(html, "html.parser") for html in pages_html]
+
+    # 置顶主帖 = 第一个 message-body，解析当前轮换表
+    first_soup = soup_pages[0]
+    bodies = first_soup.select("article .message-body")
+    if not bodies:
+        raise RuntimeError(f"[{game_id}] 未找到主帖内容")
+    current_groups = parse_current_table(bodies[0])
+    if not current_groups:
+        raise RuntimeError(f"[{game_id}] 未能解析当前轮换表")
+
+    # 当前可用地图: name -> {mode, tag}
+    current = {}
+    for mode, maps in current_groups:
+        for name, tag in maps:
+            current[name] = {"mode": mode, "tag": tag}
+
+    # 变更日志：遍历所有页、所有回复
+    all_entering, all_leaving = [], []
+    for soup in soup_pages:
+        for body in soup.select("article .message-body"):
+            ent, lea = parse_change_log(body)
+            all_entering.extend(ent)
+            all_leaving.extend(lea)
+
+    # 历史地图 = 进入 ∪ 离开，去重
+    historic = set(all_entering) | set(all_leaving)
+
+    # 组装地图列表
+    maps = []
+    for name, info in current.items():
+        maps.append({
+            "name": name,
+            "available": True,
+            "mode": info["mode"],
+            "tag": info["tag"],
+            "tag_label": TAG_LABELS.get(info["tag"], info["tag"]),
+        })
+    for name in historic:
+        if name in current:
+            continue
+        maps.append({
+            "name": name,
+            "available": False,
+            "mode": None,
+            "tag": None,
+            "tag_label": None,
+        })
+
+    # 可用优先，再按名称排序（忽略大小写）
+    maps.sort(key=lambda m: (not m["available"], m["name"].lower()))
+
+    return {
+        "id": game_id,
+        "name": cfg["name"],
+        "source": base_url,
+        "total": len(maps),
+        "available_count": len(current),
+        "maps": maps,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 主流程
+# --------------------------------------------------------------------------- #
+
+def build_payload() -> dict:
+    session = requests.Session()
+    games = []
+    for game_id, cfg in SOURCES.items():
+        print(f"[INFO] 正在抓取 {cfg['name']} ...", file=sys.stderr)
+        games.append(parse_game(game_id, cfg, session))
+
+    return {
+        "meta": {
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "description": "Hypixel Bed Wars / SkyWars 地图轮换状态数据源",
+            "sources": {gid: cfg["url"] for gid, cfg in SOURCES.items()},
+            "legend": {
+                "available": "地图位于官方置顶帖 Current Rotation 表格中，当前可用",
+                "unavailable": "地图曾出现在轮换变更日志中，当前不在轮换里",
+                "tag": "地图标记（新地图 / 季节限定等）",
+            },
+        },
+        "games": games,
+    }
+
+
+def main() -> int:
+    try:
+        payload = build_payload()
+    except Exception as exc:  # noqa: BLE001
+        print(f"[ERROR] 生成数据失败，保留已有数据: {exc}", file=sys.stderr)
+        return 1
+
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with OUTPUT_FILE.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    for game in payload["games"]:
+        print(
+            f"[OK] {game['name']}: {game['available_count']} 可用 / "
+            f"{game['total']} 总计",
+            file=sys.stderr,
+        )
+    print(f"[OK] 已写入 {OUTPUT_FILE}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

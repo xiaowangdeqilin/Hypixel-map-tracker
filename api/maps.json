@@ -1,0 +1,3178 @@
+{
+  "meta": {
+    "generated_at": "2026-12-02T00:43:09Z",
+    "description": "Hypixel Bed Wars / SkyWars 地图轮换状态数据源",
+    "sources": {
+      "bedwars": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",
+      "skywars": "https://hypixel.net/threads/skywars-map-rotation-log.4441814/"
+    },
+    "legend": {
+      "available": "地图位于官方置顶帖 Current Rotation 表格中，当前可用",
+      "unavailable": "地图曾出现在轮换变更日志中，当前不在轮换里",
+      "tag": "地图标记（新地图 / 季节限定等）"
+    }
+  },
+  "games": [
+    {
+      "id": "bedwars",
+      "name": "Bed Wars",
+      "source": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",
+      "total": 225,
+      "available_count": 56,
+      "maps": [
+        {
+          "name": "Aetius",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Airshow",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Amazon",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Antenna",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Arcade",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Arid",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Ashore",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Atlas Prime",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Babylon",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Boletum",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Casita",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Chained",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Chalk Cliffs",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Cliffside",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Daolong",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Dockyard",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Dragon Light",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Dreamgrove",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Echo Ruins",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Extinction",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Fang Outpost",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Harvesting",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Impere",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Jurassic",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Keep",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Kubo",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Lectus",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Lost Temple",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Lotus",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Mirage",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Mystery",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Obelisk",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Orchid",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Pantheon",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Pavilion",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Pharaoh",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Planet 98",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Pool Party",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Raze",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Rigged",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Rooted",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Seraph",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Silver Birch",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Station",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Steampunk",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Stilted",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Tengshe",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Terraced",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Toro",
+          "available": true,
+          "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Treenan",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Tuzi",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Usagi",
+          "available": true,
+          "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Vigilante",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Whiskers",
+          "available": true,
+          "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Yue",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Zarzul",
+          "available": true,
+          "mode": "8 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Acropolis",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Acropora",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Alaric",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Alaric (Catalyst)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ambush",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Apollo",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Aqil",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Aquarium",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Archway",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Artemis",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ashfire",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Beeeee",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Beldam",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Bio-Hazard",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Blitzen",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Blitzen (Lighthouse)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Blizzard Bay",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Blossom",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Boardwalk",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Bucket Bay",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Build Site",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Bunnywars",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Burrow",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Burrow (Jurassic)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Carapace",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Carrot Patch",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Cascade",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Catalyst",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Cauldron",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Cauldron (Eastwood)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Clutch",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Coastal",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Coastal (Eastwood)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Comet",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Comet (Invasion)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Courtyard",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Crimson",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Crogorm",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Crypt",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Darkened",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Deadwood",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Deposit",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Dragonstar",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Duye",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Easter Basket",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Easter Garden",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Eastwood",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Egg Factory",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Egg Hunt",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Egg Run",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Enchanted",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Facility",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Feast",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Fireplace",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Fireplace (Lightstone)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Fort Doon",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Foxtrots",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Frogiton",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Frosted",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Fruitbrawl",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Gateway",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Gelato",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ghoulish",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Gingerbread",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Gingerbread Town",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Glacier",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Gone Fishing",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Graveship",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Grotto",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Hamper",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Hanging Gardens",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Harbor",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Harvest",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Haven",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Hell Temple",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Hell Temple (Obelisk)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Highland Peaks",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Hollow",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Hollow Hills",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Holmgang",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Horizon",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Infinite",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Invasion",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ironclad",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Katsu",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Lasagne",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Lighthouse",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Lightstone",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Loft",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Lotice",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Lotice (Lotus)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Lucky Rush",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Manor Royale",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Meadow",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Meso",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Montipora",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Mortuus",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Mortuus (Lectus)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Nebuc",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Nostalgia",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Nutcracker",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Nutcracker (Apollo)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ominosity",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ominosity (Crogorm)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Orbit",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Orchestra",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Outpost",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Paladin",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Paradox",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Pernicious",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Playground",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Polygon",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Pumpkin Bay",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Pumpkin Bay (Swashbuckle)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Relic",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Retreat",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Rise",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Rooftop",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Salmon Bay",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sanctuary",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sanctum",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sandcastle",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sandcastle (Enchanted)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Santa's Rush",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Scareshow",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Scareshow (Airshow)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Scorched Sands",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Screamway",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Screamway (Speedway)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Serenity",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Shark Attack",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Shipment",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Shipwreck",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "ShipWreck",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Siege",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sky Festival",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sky Rise",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Slothmas",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Slumber",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Snails",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Snowkeep",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Snowkeep (Stonekeep)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Snowy Square",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Solace",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Speedway",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Springtide",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Steampumpkin",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Steampumpkin (Steampunk)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Stonekeep",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sugarplum",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sunflower",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Swashbuckle",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sweet Wonderland",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Symphonic",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Symphonic (Orchestra)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Temple",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Terminal",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Tigris",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Tinselbury",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Trick or Yeet",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Turtle Cove",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Unchained",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Unchained (Chained)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Unturned",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Urban Plaza",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Waterfall",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Witch's Bog",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Yandi",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Zen Plaza",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        }
+      ]
+    },
+    {
+      "id": "skywars",
+      "name": "SkyWars",
+      "source": "https://hypixel.net/threads/skywars-map-rotation-log.4441814/",
+      "total": 224,
+      "available_count": 58,
+      "maps": [
+        {
+          "name": "Aquacrown",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Aquarius",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Aqueduct",
+          "available": true,
+          "mode": "Mega",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Arkose",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Atlas",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Causeway",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Chronos",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Citadel",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Crumble",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Dwarven",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Embercell",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Entangled",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Firelink Shrine",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Forest",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Forgotten",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Fossil",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Fragment",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Hanging Gardens",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Harmony",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Honeycomb",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Hontori",
+          "available": true,
+          "mode": "Mega",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Maereen",
+          "available": true,
+          "mode": "Mega",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Martian",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Memorial",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Mothership",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Mountain Top",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Mushy",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Mythic",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Mythos",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Niu",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Northern",
+          "available": true,
+          "mode": "Mega",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Oasis",
+          "available": true,
+          "mode": "Mega",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Oberon Towers",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Oceana",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Palette",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Radis",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Railroad",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Railwork",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Roots",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Sanctuary",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Sanctum",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Sentinel",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Shaohao",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Shire",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Siege",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Skychurch",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Steampunk",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Strata",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Submerged",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Tain",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Teatime",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Templar",
+          "available": true,
+          "mode": "Mega",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Toadstool",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Towers",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Tribal",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Tundra",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Ukishima",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Villa",
+          "available": true,
+          "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Aegis",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Aelle",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Agni Temple",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Aku",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Alter",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Anchored",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ancient",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Arbor",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Arule",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Arx Citadel",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Astar",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Atuin",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Barros",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Basket",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Bastion",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Bastion (Garrison)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Bloom",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Blossom",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Bonsai",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Boomerang",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Candylane",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Canopy",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Chateau",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Clearing",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Coherence",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Congestion",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Cookie Fest",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Courtyard",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Cozy Cabin",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Craboab",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Crystal Source",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Dawn",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Deadland",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Deserted Dunes",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Desolate",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Desserted Island",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Desserted Islands",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Dire",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Dire (Shire)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Dwarf Fortress",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Dynasty",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Eden",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Egg Isle",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Eggville",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Eirene",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Elven",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Embers (Martian)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Equinox",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Exile Islands",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Expar",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Farmers Dozen",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Farmers Dozen (Plateau)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Farmstead",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Felkenheart",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Finale",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Fortress",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Forum",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Foundation",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Fountain",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Frostbound",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Frostgard",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Frostgard (Tribal)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Frosty",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Fruitcake",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Fungi",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Garage",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Garden Bed",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Garland",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Garland (Railroad)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Garrison",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Glacier",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Glazed",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Graveyard",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Hardware",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "HardWare",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Heaven Palace",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Helios",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Hibiscus",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Highlight",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Humidity",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ice Bourne",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Ice Bourne (Martian)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Iceberg",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Jacko Malice",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Jacko Malice (Heaven Palace)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Jagged",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Jinzhou",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Kingdom",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Kraken",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Long Island",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "LongIsland",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Magnolite",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Magnus",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Marooned",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "MegaShire",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Metari Temple",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Meteor",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Mont Golball",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Mushroom Vale",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Neapolitan",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Neapolitan (Tribute)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Network",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Nightmare",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Nomad",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Offering",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Offering (Tribute )",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Offering (Tribute)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Onionring",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Onionring 2",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Onset",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Overfall",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Overstone",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Paradise",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Pitfall",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Plateau",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Plathohoho",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Plathohoho (Plateau)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Pralines",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Pyrois",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Redfang",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Reef",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Rocky",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Rustic",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sacrifice",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sacrifice (Tribute)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sandbox",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sandwars",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sawmill",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Scaremorial",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Scaremorial (Memorial)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Selene",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Selene (Helios)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Shoompa",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Shrooms",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Simiao",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Southvine",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Stronghold",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sugar Rush",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Summorial",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Sunken",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Swamp",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "The Great North",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Thicket",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Tiki",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Tourny",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Trench",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Trepid",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Trepid (Strata)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Tribute",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Triffids",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Triffids (Hibiscus)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Twisted Grove",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Undead Isle",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Undergrowth",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Undergrowth (Tiki)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Varok",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Verglas",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Waititi",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Waterways",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Winter Retreat",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Winter Retreat (Oceana)",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Winterhelm",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Witch's Brew",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Workshop",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Wreath",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        },
+        {
+          "name": "Zion",
+          "available": false,
+          "mode": null,
+          "tag": null,
+          "tag_label": null
+        }
+      ]
+    }
+  ]
+}

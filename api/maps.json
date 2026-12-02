@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T00:53:20Z",
+    "generated_at": "2026-12-02T01:00:04Z",
     "description": "Hypixel Bed Wars / SkyWars 地图轮换状态数据源",
     "sources": {
       "bedwars": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",
@@ -1337,14 +1337,14 @@
           "tag_label": null
         },
         {
-          "name": "ShipWreck",
+          "name": "Shipwreck",
           "available": false,
           "mode": null,
           "tag": null,
           "tag_label": null
         },
         {
-          "name": "Shipwreck",
+          "name": "ShipWreck",
           "available": false,
           "mode": null,
           "tag": null,
@@ -2522,14 +2522,14 @@
           "tag_label": null
         },
         {
-          "name": "HardWare",
+          "name": "Hardware",
           "available": false,
           "mode": null,
           "tag": null,
           "tag_label": null
         },
         {
-          "name": "Hardware",
+          "name": "HardWare",
           "available": false,
           "mode": null,
           "tag": null,

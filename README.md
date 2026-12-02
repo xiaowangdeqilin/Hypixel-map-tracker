@@ -9,7 +9,7 @@
   - [SkyWars Map Rotation Log](https://hypixel.net/threads/skywars-map-rotation-log.4441814/)
 - ✅ **格式化 API**：`api/maps.json`，可用地图排在上方，按游戏分区（Bed Wars / SkyWars）
 - ✅ **每小时自动更新**：GitHub Actions `schedule` 定时触发，无需人工干预
-- ✅ **GitHub Pages 页面**：可视化展示，支持标签切换与地图搜索
+- ✅ **GitHub Pages 页面**：可视化展示，支持游戏标签切换、地图搜索、**明/暗主题切换**（偏好自动保存）
 - ✅ **健壮性**：抓取失败时不会覆盖已有数据；使用最新版本的 Actions，无过时版本提示
 
 ## 在线访问
@@ -78,7 +78,9 @@
 | `games[].available_count` | number | 当前可用地图数量 |
 | `games[].maps[].name` | string | 地图名称 |
 | `games[].maps[].available` | boolean | 当前是否可用（置顶轮换表中） |
-| `games[].maps[].mode` | string / null | 地图模式分类（如 `4 Teams (Long & Tactical)`），历史地图为 `null` |
+| `games[].maps[].mode` | string / null | 地图模式分类（如 `4 Teams (Long & Tactical)`）。当前轮换地图均有值；历史地图为 `null`，原因见下方说明 |
+
+> **关于历史地图的 `mode: null`**：官方轮换日志的变更记录表格只有 **Entering Rotation / Leaving Rotation** 两列，只记录地图名称，从不记录地图所属的模式。因此只有出现在置顶帖「Current Rotation」表格中的当前地图才有模式信息；一旦地图离开轮换进入历史，其模式便无从获取（社区 Wiki 数据陈旧不全、Hypixel 公开 API 也不提供地图模式）。页面对此类地图标注为「模式未知 · 历史地图」，而非留空。当前可用地图的模式信息是 100% 完整的。
 | `games[].maps[].tag` | string / null | 地图标记原值（`NEW` / `EASTER` / `SUMMER` / `HALLOWEEN` / `CHRISTMAS` / `LUNAR_NEW_YEAR` / `NONE`） |
 | `games[].maps[].tag_label` | string / null | 标记的中文说明 |
 

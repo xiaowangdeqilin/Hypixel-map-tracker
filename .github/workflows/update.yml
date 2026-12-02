@@ -67,6 +67,10 @@ jobs:
 
       - name: 配置 GitHub Pages
         uses: actions/configure-pages@v6.0.0
+        with:
+          # 首次运行时自动以 GitHub Actions 为来源创建 Pages 站点，
+          # 免去手动在 Settings → Pages 中切换构建来源的步骤。
+          enablement: true
 
       - name: 上传页面产物
         uses: actions/upload-pages-artifact@v5.0.0

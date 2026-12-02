@@ -1,0 +1,70 @@
+name: 仓库活跃度保活
+
+# 目的：GitHub 会在仓库连续 60 天没有任何提交活动时，自动禁用所有定时任务
+# （scheduled workflows）。此工作流定期产生一次真实提交，重置活跃计时器。
+#
+# 策略：cron 每 5 天检查一次（UTC 03:00，1/6/11/16/21/26 号），
+#       仅当距上一次提交 >= 45 天才写入 ACTIVITY_LOG.md 并提交。
+#       由于检查点间隔为 5 天，实际提交间隔稳定落在 45~50 天。
+#
+# 注意：用 GITHUB_TOKEN 产生的提交不会再次触发其他工作流，因此不会造成
+#       update.yml 的连锁运行，也不会形成无限循环。
+
+on:
+  schedule:
+    - cron: '0 3 1,6,11,16,21,26 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-keep-alive
+  cancel-in-progress: false
+
+# 距离上次提交多少天才触发保活提交（天）。
+# 45 天阈值 + 每 5 天检查 => 实际约 45~50 天提交一次，远低于 60 天限制。
+env:
+  THRESHOLD_DAYS: '45'
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v7.0.1
+
+      - name: 检查距上一次提交的天数
+        id: check
+        run: |
+          LAST_TS=$(git log -1 --format=%ct)
+          NOW_TS=$(date +%s)
+          DIFF_DAYS=$(( (NOW_TS - LAST_TS) / 86400 ))
+          echo "距上一次提交：$DIFF_DAYS 天（阈值：$THRESHOLD_DAYS 天）"
+          echo "days=$DIFF_DAYS" >> "$GITHUB_OUTPUT"
+          if [ "$DIFF_DAYS" -ge "$THRESHOLD_DAYS" ]; then
+            echo "need_commit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "need_commit=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 写入保活记录并提交
+        if: steps.check.outputs.need_commit == 'true'
+        run: |
+          STAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          DAYS="${{ steps.check.outputs.days }}"
+          {
+            printf '\n## %s\n\n' "$STAMP"
+            printf '%s\n' "- 距上一次提交：$DAYS 天（阈值：$THRESHOLD_DAYS 天）"
+            printf '%s\n' "- 用途：维持仓库活跃度，防止定时任务因 60 天无活动被禁用"
+          } >> ACTIVITY_LOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ACTIVITY_LOG.md
+          git commit -m "chore: 仓库活跃度保活 [$STAMP]"
+          git push
+          echo "已提交保活记录：$STAMP"
+
+      - name: 无需提交，跳过
+        if: steps.check.outputs.need_commit != 'true'
+        run: echo "距上次提交不足 $THRESHOLD_DAYS 天，本次跳过（这是预期行为）。"

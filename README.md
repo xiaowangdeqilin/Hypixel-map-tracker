@@ -126,13 +126,11 @@ api/maps.json  ──同步──▶  docs/maps.json
 
 ## 启用 GitHub Pages
 
-首次使用需在仓库设置中确认 Pages 构建来源：
+工作流中的 `actions/configure-pages` 已配置 `enablement: true`，**首次运行时会自动以 GitHub Actions 为来源创建并启用 Pages 站点**，无需手动设置。
 
-1. 打开仓库 **Settings → Pages**
-2. 在 **Build and deployment → Source** 中选择 **GitHub Actions**
-3. 在 **Actions** 页面运行一次 **「更新地图轮换数据并部署页面」** 工作流
-
-完成后即可通过 https://xiaowangdeqilin.github.io/Hypixel-map-tracker/ 访问。
+- 等待首次工作流运行成功后，即可通过 https://xiaowangdeqilin.github.io/Hypixel-map-tracker/ 访问。
+- 如需手动确认，可在仓库 **Settings → Pages** 中查看 **Build and deployment → Source** 是否为 **GitHub Actions**。
+- 也可随时在 **Actions** 页面点击 **Run workflow** 手动触发一次更新与部署。
 
 ## 本地运行
 

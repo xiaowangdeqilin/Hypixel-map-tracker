@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T00:45:26Z",
+    "generated_at": "2026-12-02T00:53:20Z",
     "description": "Hypixel Bed Wars / SkyWars 地图轮换状态数据源",
     "sources": {
       "bedwars": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",

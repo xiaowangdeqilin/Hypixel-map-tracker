@@ -10,6 +10,7 @@
 - ✅ **格式化 API**：`api/maps.json`，可用地图排在上方，按游戏分区（Bed Wars / SkyWars）
 - ✅ **每小时自动更新**：GitHub Actions `schedule` 定时触发，无需人工干预
 - ✅ **GitHub Pages 页面**：可视化展示，支持游戏标签切换、地图搜索、**明/暗主题切换**（偏好自动保存）
+- ✅ **仓库保活**：独立工作流每 45~50 天提交一次，防止因 60 天无活动导致定时任务被 GitHub 禁用
 - ✅ **健壮性**：抓取失败时不会覆盖已有数据；使用最新版本的 Actions，无过时版本提示
 
 ## 在线访问
@@ -124,7 +125,25 @@ api/maps.json  ──同步──▶  docs/maps.json
 | `actions/upload-pages-artifact` | v5.0.0 |
 | `actions/deploy-pages` | v5.0.1 |
 
-> 说明：GitHub 的定时任务在平台高负载时可能延迟数分钟，属正常现象。若仓库连续 60 天无活动，GitHub 可能会暂停定时任务，此时手动触发一次即可恢复。
+> 说明：GitHub 的定时任务在平台高负载时可能延迟数分钟，属正常现象。若仓库连续 60 天无提交活动，GitHub 会暂停所有定时任务——本项目已通过下方「仓库保活」机制自动规避此问题。
+
+## 仓库保活
+
+工作流文件：[`.github/workflows/keep-alive.yml`](.github/workflows/keep-alive.yml)
+
+GitHub 会在仓库连续 **60 天没有任何提交**时自动停用所有定时任务（scheduled workflows）。由于 `update.yml` 仅在地图数据发生变化时才提交，长期无轮换变化时仓库可能缺少提交活动。保活工作流用于规避此风险：
+
+- **触发方式**：每 5 天检查一次（UTC 03:00，每月 1/6/11/16/21/26 号），也支持手动触发
+- **判断逻辑**：仅当距上一次提交 **≥ 45 天**时才向 [`ACTIVITY_LOG.md`](ACTIVITY_LOG.md) 追加一条时间戳记录并提交；不足 45 天则跳过，不产生无意义提交
+- **实际间隔**：因为每 5 天检查一次，实际提交间隔稳定在 **45~50 天**，远低于 60 天限制
+- **不会连锁触发**：使用 `GITHUB_TOKEN` 产生的提交不会再次触发 `update.yml` 或其他工作流，因此不会造成重复运行或无限循环
+- **权限**：仅需 `contents: write`
+
+| Action | 版本 |
+| --- | --- |
+| `actions/checkout` | v7.0.1 |
+
+> 阈值与检查频率可在工作流文件的 `env.THRESHOLD_DAYS` 和 `on.schedule.cron` 中调整。
 
 ## 启用 GitHub Pages
 
@@ -154,12 +173,15 @@ cd docs && python -m http.server 8000
 
 ```
 .
-├── .github/workflows/update.yml   # 每小时自动更新 + 部署工作流
+├── .github/workflows/
+│   ├── update.yml                 # 每小时自动更新 + 部署工作流
+│   └── keep-alive.yml             # 仓库活跃度保活工作流（45~50 天提交一次）
 ├── scripts/update_maps.py         # 抓取与解析脚本
 ├── api/maps.json                  # 格式化 API 数据源
 ├── docs/
 │   ├── index.html                 # GitHub Pages 展示页面
 │   └── maps.json                  # 页面使用的 API 副本（自动同步）
+├── ACTIVITY_LOG.md                # 保活提交记录
 ├── requirements.txt               # Python 依赖
 └── README.md
 ```

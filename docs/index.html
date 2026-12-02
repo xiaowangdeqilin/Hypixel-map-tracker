@@ -1,34 +1,74 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Hypixel 地图轮换追踪器</title>
 <style>
-  :root {
+  /* ---------- 主题变量：暗色（默认）---------- */
+  :root, [data-theme="dark"] {
     --bg: #0e1117;
+    --bg-glow: #1c2740;
     --panel: #171b24;
     --panel-2: #1e2430;
     --border: #2b3240;
+    --border-hover: #3a4456;
     --text: #e6e9ef;
     --muted: #9099a8;
     --accent: #ffb020;
+    --accent-text: #1a1300;
     --green: #3fb950;
     --green-dim: rgba(63,185,80,.14);
+    --green-border: rgba(63,185,80,.35);
     --red: #f85149;
     --red-dim: rgba(248,81,73,.12);
     --shadow: 0 8px 30px rgba(0,0,0,.35);
+    --toggle-bg: #1e2430;
   }
+  /* ---------- 主题变量：亮色 ---------- */
+  [data-theme="light"] {
+    --bg: #f4f6fa;
+    --bg-glow: #dce6f7;
+    --panel: #ffffff;
+    --panel-2: #eef1f6;
+    --border: #d8dee9;
+    --border-hover: #b8c2d4;
+    --text: #1c2430;
+    --muted: #6b7688;
+    --accent: #e69500;
+    --accent-text: #ffffff;
+    --green: #1a7f37;
+    --green-dim: rgba(26,127,55,.08);
+    --green-border: rgba(26,127,55,.32);
+    --red: #c62828;
+    --red-dim: rgba(198,40,40,.08);
+    --shadow: 0 8px 24px rgba(30,50,90,.10);
+    --toggle-bg: #eef1f6;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
                  "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
-    background: radial-gradient(1200px 600px at 50% -100px, #1c2740 0%, var(--bg) 55%) fixed;
+    background: radial-gradient(1200px 600px at 50% -100px, var(--bg-glow) 0%, var(--bg) 55%) fixed;
     color: var(--text);
     line-height: 1.6;
     min-height: 100vh;
+    transition: background-color .25s ease, color .25s ease;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 60px; }
+
+  /* ---------- 主题切换按钮 ---------- */
+  .theme-toggle {
+    position: fixed; top: 18px; right: 18px; z-index: 10;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--toggle-bg); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 8px; cursor: pointer;
+    color: var(--muted); transition: .2s ease; box-shadow: var(--shadow);
+  }
+  .theme-toggle:hover { border-color: var(--border-hover); color: var(--text); }
+  .theme-toggle .icon { font-size: 16px; line-height: 1; width: 20px; text-align: center; }
+  .theme-toggle .txt { font-size: 12px; font-weight: 600; }
 
   header { text-align: center; margin-bottom: 28px; }
   h1 { font-size: 30px; letter-spacing: .5px; }
@@ -50,8 +90,8 @@
     padding: 10px 28px; border-radius: 10px; cursor: pointer; font-size: 15px;
     font-weight: 600; transition: .18s ease;
   }
-  .tab:hover { color: var(--text); border-color: #3a4456; }
-  .tab.active { background: var(--accent); color: #1a1300; border-color: var(--accent); }
+  .tab:hover { color: var(--text); border-color: var(--border-hover); }
+  .tab.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
   .stats { display: flex; gap: 14px; justify-content: center; margin-bottom: 22px; flex-wrap: wrap; }
   .stat {
@@ -68,6 +108,7 @@
     flex: 1; min-width: 200px; background: var(--panel); border: 1px solid var(--border);
     border-radius: 9px; padding: 9px 14px; color: var(--text); font-size: 14px; outline: none;
   }
+  .search::placeholder { color: var(--muted); }
   .search:focus { border-color: var(--accent); }
   .legend { font-size: 12px; color: var(--muted); }
   .legend b { color: var(--green); }
@@ -85,28 +126,45 @@
     padding: 12px 14px; display: flex; align-items: center; gap: 10px;
     transition: transform .15s ease, border-color .15s ease;
   }
-  .card:hover { transform: translateY(-2px); border-color: #3a4456; }
-  .card.available { background: linear-gradient(180deg, var(--green-dim), var(--panel)); border-color: rgba(63,185,80,.35); }
+  .card:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+  .card.available { background: linear-gradient(180deg, var(--green-dim), var(--panel)); border-color: var(--green-border); }
   .card .name { font-size: 14px; font-weight: 600; flex: 1; overflow-wrap: anywhere; }
   .card .badge {
     font-size: 10px; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
     border: 1px solid var(--border); color: var(--muted); background: var(--panel-2);
   }
-  .card .badge.new { color: var(--accent); border-color: rgba(255,176,32,.4); }
-  .card .mode { font-size: 10px; color: var(--muted); margin-top: 2px; }
-  .check { font-size: 14px; font-weight: 700; }
+  .card .badge.new { color: var(--accent); border-color: var(--accent); }
+  .card .mode { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 400; }
+  .card .mode.unknown { font-style: italic; opacity: .8; }
+  .check { font-size: 14px; font-weight: 700; flex-shrink: 0; }
   .check.on { color: var(--green); }
   .check.off { color: var(--red); }
+
+  .note {
+    font-size: 12px; color: var(--muted); background: var(--panel-2);
+    border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px; margin-top: 18px;
+  }
+  .note b { color: var(--text); }
 
   footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 40px; }
   footer a { color: var(--accent); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
   .loading { text-align: center; color: var(--muted); padding: 60px 0; }
   .empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
-  @media (max-width: 600px) { h1 { font-size: 23px; } .tab { padding: 9px 18px; } }
+  @media (max-width: 600px) {
+    h1 { font-size: 23px; }
+    .tab { padding: 9px 18px; }
+    .theme-toggle .txt { display: none; }
+  }
 </style>
 </head>
 <body>
+
+<button class="theme-toggle" id="themeToggle" type="button" title="切换明暗主题">
+  <span class="icon" id="themeIcon">☀</span>
+  <span class="txt" id="themeTxt">亮色</span>
+</button>
+
 <div class="wrap">
   <header>
     <h1>Hypixel <span class="em">地图轮换</span>追踪器</h1>
@@ -126,6 +184,10 @@
     <div class="loading">正在加载地图数据…</div>
   </div>
 
+  <div class="note">
+    <b>关于地图模式：</b>当前轮换中的地图模式完整显示；历史（当前不可用）地图因官方轮换日志只记录地图名、不记录其所属模式，故标注为「模式未知」。
+  </div>
+
   <footer>
     数据每小时自动更新 ·
     <a id="api-link" href="maps.json" target="_blank" rel="noopener">查看原始 API (JSON)</a>
@@ -137,6 +199,29 @@ const $ = (s) => document.querySelector(s);
 let DATA = null;
 let currentGame = null;
 
+/* ---------- 明暗主题 ---------- */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const isDark = theme === 'dark';
+  $('#themeIcon').textContent = isDark ? '☀' : '🌙';
+  $('#themeTxt').textContent = isDark ? '亮色' : '暗色';
+  $('#themeToggle').setAttribute('title', isDark ? '切换到亮色主题' : '切换到暗色主题');
+  try { localStorage.setItem('hmt-theme', theme); } catch (e) {}
+}
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('hmt-theme'); } catch (e) {}
+  if (saved !== 'dark' && saved !== 'light') {
+    // 未保存过偏好时，跟随系统配色
+    saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  applyTheme(saved);
+}
+$('#themeToggle').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
 function fmtTime(iso) {
   const d = new Date(iso);
   if (isNaN(d)) return iso;
@@ -144,26 +229,39 @@ function fmtTime(iso) {
 }
 
 function renderMeta() {
-  const g = DATA.games[0];
   $('#meta').innerHTML =
     `<span class="pill"><span class="dot"></span> 数据已更新</span>` +
     `<span class="pill">更新时间：${fmtTime(DATA.meta.generated_at)}</span>` +
     `<span class="pill">游戏：${DATA.games.length}</span>`;
 }
 
+/* ---------- 标签栏：高亮与内容同步更新 ---------- */
+function updateTabHighlight() {
+  $('#tabs').querySelectorAll('.tab').forEach(el => {
+    el.classList.toggle('active', el.dataset.id === currentGame);
+  });
+}
 function renderTabs() {
   $('#tabs').innerHTML = DATA.games.map(g =>
-    `<div class="tab ${g.id === currentGame ? 'active' : ''}" data-id="${g.id}">${g.name}</div>`
+    `<div class="tab" data-id="${g.id}">${g.name}</div>`
   ).join('');
   $('#tabs').querySelectorAll('.tab').forEach(el => {
-    el.addEventListener('click', () => { currentGame = el.dataset.id; render(); });
+    el.addEventListener('click', () => {
+      currentGame = el.dataset.id;   // 切换数据
+      updateTabHighlight();          // 同步高亮（修复：不再只更新内容）
+      render();                      // 更新统计与列表
+    });
   });
+  updateTabHighlight();
 }
 
 function cardHtml(m) {
   const badge = (m.tag && m.tag !== 'NONE')
     ? `<span class="badge new">${m.tag_label || m.tag}</span>` : '';
-  const mode = m.mode ? `<div class="mode">${m.mode}</div>` : '';
+  // 模式：有则显示；无则标注为「模式未知」，不再留空
+  const mode = m.mode
+    ? `<div class="mode">${m.mode}</div>`
+    : `<div class="mode unknown">模式未知 · 历史地图</div>`;
   const check = m.available
     ? `<span class="check on" title="当前可用">✓</span>`
     : `<span class="check off" title="当前不可用">✕</span>`;
@@ -200,6 +298,7 @@ function drawLists(available, unavailable, keyword) {
 }
 
 async function init() {
+  initTheme();
   try {
     const resp = await fetch('maps.json', { cache: 'no-store' });
     if (!resp.ok) throw new Error('HTTP ' + resp.status);

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T22:20:14Z",
+    "generated_at": "2026-12-03T21:58:00Z",
     "description": "Hypixel Bed Wars / SkyWars 地图轮换状态数据源",
     "sources": {
       "bedwars": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",
@@ -17,8 +17,8 @@
       "id": "bedwars",
       "name": "Bed Wars",
       "source": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",
-      "total": 225,
-      "available_count": 56,
+      "total": 228,
+      "available_count": 73,
       "maps": [
         {
           "name": "Aetius",
@@ -84,6 +84,13 @@
           "tag_label": "普通"
         },
         {
+          "name": "Blitzen",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Boletum",
           "available": true,
           "mode": "4 Teams (Long & Tactical)",
@@ -119,11 +126,25 @@
           "tag_label": "普通"
         },
         {
+          "name": "Comet",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Daolong",
           "available": true,
           "mode": "4 Teams (Long & Tactical)",
           "tag": "NONE",
           "tag_label": "普通"
+        },
+        {
+          "name": "Dinner Time",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NEW",
+          "tag_label": "新地图"
         },
         {
           "name": "Dockyard",
@@ -164,6 +185,34 @@
           "name": "Fang Outpost",
           "available": true,
           "mode": "4 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Fireplace",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Gingerbread",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Gingerbread Town",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Grotto",
+          "available": true,
+          "mode": "Seasonal",
           "tag": "NONE",
           "tag_label": "普通"
         },
@@ -210,6 +259,13 @@
           "tag_label": "普通"
         },
         {
+          "name": "Loft",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Lost Temple",
           "available": true,
           "mode": "4 Teams (Quick & Rushy)",
@@ -234,6 +290,13 @@
           "name": "Mystery",
           "available": true,
           "mode": "4 Teams (Quick & Rushy)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Nutcracker",
+          "available": true,
+          "mode": "Seasonal",
           "tag": "NONE",
           "tag_label": "普通"
         },
@@ -308,6 +371,13 @@
           "tag_label": "普通"
         },
         {
+          "name": "Santa's Rush",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Seraph",
           "available": true,
           "mode": "4 Teams (Quick & Rushy)",
@@ -318,6 +388,20 @@
           "name": "Silver Birch",
           "available": true,
           "mode": "8 Teams (Long & Tactical)",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Snowkeep",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Snowy Square",
+          "available": true,
+          "mode": "Seasonal",
           "tag": "NONE",
           "tag_label": "普通"
         },
@@ -343,6 +427,20 @@
           "tag_label": "普通"
         },
         {
+          "name": "Sugarplum",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Sweet Wonderland",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Tengshe",
           "available": true,
           "mode": "4 Teams (Quick & Rushy)",
@@ -357,11 +455,32 @@
           "tag_label": "普通"
         },
         {
+          "name": "Tidings",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NEW",
+          "tag_label": "新地图"
+        },
+        {
+          "name": "Tinselbury",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Toro",
           "available": true,
           "mode": "8 Teams (Long & Tactical)",
           "tag": "NONE",
           "tag_label": "普通"
+        },
+        {
+          "name": "Toy Box",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NEW",
+          "tag_label": "新地图"
         },
         {
           "name": "Treenan",
@@ -511,13 +630,6 @@
           "tag_label": null
         },
         {
-          "name": "Blitzen",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Blitzen (Lighthouse)",
           "available": false,
           "mode": null,
@@ -638,13 +750,6 @@
         },
         {
           "name": "Coastal (Eastwood)",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Comet",
           "available": false,
           "mode": null,
           "tag": null,
@@ -784,13 +889,6 @@
           "tag_label": null
         },
         {
-          "name": "Fireplace",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Fireplace (Lightstone)",
           "available": false,
           "mode": null,
@@ -854,20 +952,6 @@
           "tag_label": null
         },
         {
-          "name": "Gingerbread",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Gingerbread Town",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Glacier",
           "available": false,
           "mode": null,
@@ -883,13 +967,6 @@
         },
         {
           "name": "Graveship",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Grotto",
           "available": false,
           "mode": null,
           "tag": null,
@@ -1029,13 +1106,6 @@
           "tag_label": null
         },
         {
-          "name": "Loft",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Lotice",
           "available": false,
           "mode": null,
@@ -1107,13 +1177,6 @@
         },
         {
           "name": "Nostalgia",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Nutcracker",
           "available": false,
           "mode": null,
           "tag": null,
@@ -1274,13 +1337,6 @@
           "tag_label": null
         },
         {
-          "name": "Santa's Rush",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Scareshow",
           "available": false,
           "mode": null,
@@ -1337,14 +1393,14 @@
           "tag_label": null
         },
         {
-          "name": "Shipwreck",
+          "name": "ShipWreck",
           "available": false,
           "mode": null,
           "tag": null,
           "tag_label": null
         },
         {
-          "name": "ShipWreck",
+          "name": "Shipwreck",
           "available": false,
           "mode": null,
           "tag": null,
@@ -1393,21 +1449,7 @@
           "tag_label": null
         },
         {
-          "name": "Snowkeep",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Snowkeep (Stonekeep)",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Snowy Square",
           "available": false,
           "mode": null,
           "tag": null,
@@ -1456,13 +1498,6 @@
           "tag_label": null
         },
         {
-          "name": "Sugarplum",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Sunflower",
           "available": false,
           "mode": null,
@@ -1471,13 +1506,6 @@
         },
         {
           "name": "Swashbuckle",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Sweet Wonderland",
           "available": false,
           "mode": null,
           "tag": null,
@@ -1513,13 +1541,6 @@
         },
         {
           "name": "Tigris",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Tinselbury",
           "available": false,
           "mode": null,
           "tag": null,
@@ -1601,8 +1622,8 @@
       "id": "skywars",
       "name": "SkyWars",
       "source": "https://hypixel.net/threads/skywars-map-rotation-log.4441814/",
-      "total": 224,
-      "available_count": 58,
+      "total": 229,
+      "available_count": 75,
       "maps": [
         {
           "name": "Aquacrown",
@@ -1640,6 +1661,27 @@
           "tag_label": "普通"
         },
         {
+          "name": "Aurora",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Candle Rush",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NEW",
+          "tag_label": "新地图"
+        },
+        {
+          "name": "Candylane",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Causeway",
           "available": true,
           "mode": "Standard",
@@ -1657,6 +1699,27 @@
           "name": "Citadel",
           "available": true,
           "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Congestion",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Cookie Fest",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Cozy Cabin",
+          "available": true,
+          "mode": "Seasonal",
           "tag": "NONE",
           "tag_label": "普通"
         },
@@ -1724,6 +1787,34 @@
           "tag_label": "普通"
         },
         {
+          "name": "Frostgard",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Frosting",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NEW",
+          "tag_label": "新地图"
+        },
+        {
+          "name": "Frozen Shire",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Fruitcake",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Hanging Gardens",
           "available": true,
           "mode": "Standard",
@@ -1748,6 +1839,20 @@
           "name": "Hontori",
           "available": true,
           "mode": "Mega",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Ice Bourne",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Iceberg",
+          "available": true,
+          "mode": "Seasonal",
           "tag": "NONE",
           "tag_label": "普通"
         },
@@ -1839,6 +1944,13 @@
           "name": "Oceana",
           "available": true,
           "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Offering",
+          "available": true,
+          "mode": "Seasonal",
           "tag": "NONE",
           "tag_label": "普通"
         },
@@ -2004,9 +2116,37 @@
           "tag_label": "普通"
         },
         {
+          "name": "Verglas",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
           "name": "Villa",
           "available": true,
           "mode": "Standard",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Winter Retreat",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Wrapping",
+          "available": true,
+          "mode": "Seasonal",
+          "tag": "NONE",
+          "tag_label": "普通"
+        },
+        {
+          "name": "Wreath",
+          "available": true,
+          "mode": "Seasonal",
           "tag": "NONE",
           "tag_label": "普通"
         },
@@ -2151,13 +2291,6 @@
           "tag_label": null
         },
         {
-          "name": "Candylane",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Canopy",
           "available": false,
           "mode": null,
@@ -2186,28 +2319,7 @@
           "tag_label": null
         },
         {
-          "name": "Congestion",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Cookie Fest",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Courtyard",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Cozy Cabin",
           "available": false,
           "mode": null,
           "tag": null,
@@ -2431,13 +2543,6 @@
           "tag_label": null
         },
         {
-          "name": "Frostgard",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Frostgard (Tribal)",
           "available": false,
           "mode": null,
@@ -2446,13 +2551,6 @@
         },
         {
           "name": "Frosty",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Fruitcake",
           "available": false,
           "mode": null,
           "tag": null,
@@ -2522,14 +2620,14 @@
           "tag_label": null
         },
         {
-          "name": "Hardware",
+          "name": "HardWare",
           "available": false,
           "mode": null,
           "tag": null,
           "tag_label": null
         },
         {
-          "name": "HardWare",
+          "name": "Hardware",
           "available": false,
           "mode": null,
           "tag": null,
@@ -2571,21 +2669,7 @@
           "tag_label": null
         },
         {
-          "name": "Ice Bourne",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Ice Bourne (Martian)",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Iceberg",
           "available": false,
           "mode": null,
           "tag": null,
@@ -2733,13 +2817,6 @@
         },
         {
           "name": "Nomad",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Offering",
           "available": false,
           "mode": null,
           "tag": null,
@@ -3103,13 +3180,6 @@
           "tag_label": null
         },
         {
-          "name": "Verglas",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
           "name": "Waititi",
           "available": false,
           "mode": null,
@@ -3118,13 +3188,6 @@
         },
         {
           "name": "Waterways",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Winter Retreat",
           "available": false,
           "mode": null,
           "tag": null,
@@ -3153,13 +3216,6 @@
         },
         {
           "name": "Workshop",
-          "available": false,
-          "mode": null,
-          "tag": null,
-          "tag_label": null
-        },
-        {
-          "name": "Wreath",
           "available": false,
           "mode": null,
           "tag": null,

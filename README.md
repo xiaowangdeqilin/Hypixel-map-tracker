@@ -8,6 +8,7 @@
   - [Bed Wars Map Rotation Log](https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/)
   - [SkyWars Map Rotation Log](https://hypixel.net/threads/skywars-map-rotation-log.4441814/)
 - ✅ **格式化 API**：`api/maps.json`，可用地图排在上方，按游戏分区（Bed Wars / SkyWars）
+- ✅ **论坛内容备份**：每次抓到新数据时，把两个帖子的完整原始 HTML 备份到 `legacy/日期_时间_游戏类别/`（北京时间命名），只入库、不部署到 Pages
 - ✅ **每小时自动更新**：GitHub Actions `schedule` 定时触发，无需人工干预
 - ✅ **GitHub Pages 页面**：可视化展示，支持游戏标签切换、地图搜索、**明/暗主题切换**（偏好自动保存）
 - ✅ **仓库保活**：独立工作流每 45~50 天提交一次，防止因 60 天无活动导致定时任务被 GitHub 禁用
@@ -130,6 +131,21 @@ api/maps.json  ──同步──▶  docs/maps.json
 
 > 说明：GitHub 的定时任务在平台高负载时可能延迟数分钟，属正常现象。若仓库连续 60 天无提交活动，GitHub 会暂停所有定时任务——本项目已通过下方「仓库保活」机制自动规避此问题。
 
+## 论坛内容备份（legacy）
+
+每当抓取到新数据（地图轮换发生变化）时，脚本会把两个帖子的**完整原始 HTML** 归档到 `legacy/` 目录，便于追溯论坛内容的历史快照。
+
+- **目录命名**：`legacy/YYYY-MM-DD_HHMMSS_<游戏类别>/`，例如 `legacy/2026-12-06_160723_bedwars/`
+- **时间标准**：**北京时间（UTC+8，Asia/Shanghai）**，文件夹名中的时间即北京时间
+- **游戏类别**：`bedwars`（Bed Wars）、`skywars`（SkyWars）
+- **目录内容**：
+  - `page-01.html`、`page-02.html` …… 该帖每一页的完整原始 HTML
+  - `manifest.json`：来源链接、抓取时间、页数、文件清单
+- **不部署到页面**：`legacy/` 位于 `docs/` 之外，只保存在仓库中，不会出现在 GitHub Pages 展示页面上
+- **备份时机**：仅在数据发生变化时创建备份；数据无变化时不会重复归档（与按需提交机制一致）
+
+> 注意：原始 HTML 单份约 12 MB（两个游戏各 13 页）。备份会随每次数据变化累积并存入仓库，属于设计预期。
+
 ## 仓库保活
 
 工作流文件：[`.github/workflows/keep-alive.yml`](.github/workflows/keep-alive.yml)
@@ -181,6 +197,10 @@ cd docs && python -m http.server 8000
 │   └── keep-alive.yml             # 仓库活跃度保活工作流（45~50 天提交一次）
 ├── scripts/update_maps.py         # 抓取与解析脚本
 ├── api/maps.json                  # 格式化 API 数据源
+├── legacy/                        # 论坛原始 HTML 备份（北京时间命名，不部署到 Pages）
+│   └── YYYY-MM-DD_HHMMSS_<game>/  # 每次数据变化时按游戏归档
+│       ├── page-01.html ...       # 该帖每一页的完整 HTML
+│       └── manifest.json          # 来源、抓取时间、文件清单
 ├── docs/
 │   ├── index.html                 # GitHub Pages 展示页面
 │   └── maps.json                  # 页面使用的 API 副本（自动同步）

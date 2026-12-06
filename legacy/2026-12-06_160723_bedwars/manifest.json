@@ -1,0 +1,23 @@
+{
+  "game": "bedwars",
+  "game_name": "Bed Wars",
+  "source": "https://hypixel.net/threads/bed-wars-map-rotation-log.4441812/",
+  "captured_at_beijing": "2026-12-06T16:07:23+0800",
+  "timezone": "Asia/Shanghai (UTC+8)",
+  "page_count": 13,
+  "files": [
+    "page-01.html",
+    "page-02.html",
+    "page-03.html",
+    "page-04.html",
+    "page-05.html",
+    "page-06.html",
+    "page-07.html",
+    "page-08.html",
+    "page-09.html",
+    "page-10.html",
+    "page-11.html",
+    "page-12.html",
+    "page-13.html"
+  ]
+}

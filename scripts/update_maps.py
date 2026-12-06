@@ -27,7 +27,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -89,6 +89,10 @@ ZERO_WIDTH = "\u200b"
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / "api" / "maps.json"
+# 论坛原始内容备份目录（位于 docs/ 之外，不会被部署到 GitHub Pages）
+LEGACY_DIR = ROOT / "legacy"
+# 北京时间（UTC+8），用于备份文件夹命名
+BEIJING_TZ = timezone(timedelta(hours=8))
 
 # 本地/特殊环境可通过 SSL_VERIFY=0 关闭证书校验；CI 默认开启校验。
 SSL_VERIFY = os.environ.get("SSL_VERIFY", "1") != "0"
@@ -219,8 +223,11 @@ def parse_change_log(post_soup) -> tuple:
     return entering, leaving
 
 
-def parse_game(game_id: str, cfg: dict, session: requests.Session) -> dict:
-    """抓取并解析单个游戏的全部数据。"""
+def parse_game(game_id: str, cfg: dict, session: requests.Session) -> tuple[dict, list[str]]:
+    """抓取并解析单个游戏的全部数据。
+
+    返回 (game_dict, pages_html)：pages_html 为各页的原始 HTML，用于完整备份。
+    """
     base_url = cfg["url"]
     first_html = fetch_html(session, base_url)
     max_pages = detect_max_pages(first_html)
@@ -283,7 +290,7 @@ def parse_game(game_id: str, cfg: dict, session: requests.Session) -> dict:
     # 可用优先，再按名称排序（忽略大小写）
     maps.sort(key=lambda m: (not m["available"], m["name"].lower()))
 
-    return {
+    game = {
         "id": game_id,
         "name": cfg["name"],
         "source": base_url,
@@ -291,6 +298,52 @@ def parse_game(game_id: str, cfg: dict, session: requests.Session) -> dict:
         "available_count": len(current),
         "maps": maps,
     }
+    return game, pages_html
+
+
+# --------------------------------------------------------------------------- #
+# 论坛原始内容备份（legacy）
+# --------------------------------------------------------------------------- #
+
+def backup_legacy(raw_pages: dict, backup_time: datetime) -> list[str]:
+    """把抓取到的论坛原始 HTML 完整备份到 legacy/ 目录。
+
+    目录命名：legacy/YYYY-MM-DD_HHMMSS_<游戏类别>/，时间使用北京时间（UTC+8）。
+    每个游戏目录内保存该帖每一页的原始 HTML（page-01.html ...）及一份清单。
+    """
+    def _rel(path: Path) -> str:
+        """尽量返回相对 ROOT 的路径；不在 ROOT 下时回退到绝对路径。"""
+        try:
+            return str(path.relative_to(ROOT))
+        except ValueError:
+            return str(path)
+
+    stamp = backup_time.strftime("%Y-%m-%d_%H%M%S")
+    written = []
+    for game_id, (cfg, pages_html) in raw_pages.items():
+        folder = LEGACY_DIR / f"{stamp}_{game_id}"
+        folder.mkdir(parents=True, exist_ok=True)
+        for idx, html in enumerate(pages_html, start=1):
+            path = folder / f"page-{idx:02d}.html"
+            path.write_text(html, encoding="utf-8")
+            written.append(_rel(path))
+        manifest = {
+            "game": game_id,
+            "game_name": cfg["name"],
+            "source": cfg["url"],
+            "captured_at_beijing": backup_time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "timezone": "Asia/Shanghai (UTC+8)",
+            "page_count": len(pages_html),
+            "files": [f"page-{idx:02d}.html" for idx in range(1, len(pages_html) + 1)],
+        }
+        manifest_path = folder / "manifest.json"
+        manifest_path.write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        written.append(_rel(manifest_path))
+        print(f"[OK] 已备份 {cfg['name']} 原始内容 -> {_rel(folder)}", file=sys.stderr)
+    return written
 
 
 # --------------------------------------------------------------------------- #
@@ -307,19 +360,23 @@ def _load_previous_generated_at() -> str | None:
         return None
 
 
-def build_payload(previous_generated_at: str | None = None) -> tuple[dict, bool]:
+def build_payload(previous_generated_at: str | None = None) -> tuple[dict, bool, dict]:
     """构建数据载荷。
 
-    返回 (payload, data_changed)：
+    返回 (payload, data_changed, raw_pages)：
       - data_changed 表示 games 数据相较现有文件是否发生实质变化。
       - 数据无变化时沿用旧的 generated_at，保证输出文件字节稳定，
         从而让 git diff 为空，避免每小时产生无意义的提交与 Pages 部署。
+      - raw_pages 为 {game_id: (cfg, [每页原始 HTML])}，用于完整备份论坛内容。
     """
     session = requests.Session()
     games = []
+    raw_pages = {}
     for game_id, cfg in SOURCES.items():
         print(f"[INFO] 正在抓取 {cfg['name']} ...", file=sys.stderr)
-        games.append(parse_game(game_id, cfg, session))
+        game, pages_html = parse_game(game_id, cfg, session)
+        games.append(game)
+        raw_pages[game_id] = (cfg, pages_html)
 
     # 与现有文件比对 games 部分，判断数据是否实质变化
     data_changed = True
@@ -351,12 +408,12 @@ def build_payload(previous_generated_at: str | None = None) -> tuple[dict, bool]
         },
         "games": games,
     }
-    return payload, data_changed
+    return payload, data_changed, raw_pages
 
 
 def main() -> int:
     try:
-        payload, data_changed = build_payload(_load_previous_generated_at())
+        payload, data_changed, raw_pages = build_payload(_load_previous_generated_at())
     except Exception as exc:  # noqa: BLE001
         # 抓取失败（如 Cloudflare 对 GitHub Actions 出口 IP 临时返回 403）时，
         # 保留已有数据并正常退出，避免每小时定时任务因外部限流而报警失败。
@@ -380,6 +437,20 @@ def main() -> int:
             file=sys.stderr,
         )
     print(f"[OK] 已写入 {OUTPUT_FILE}", file=sys.stderr)
+
+    # 抓到新数据时，把论坛原始内容完整备份到 legacy/（北京时间命名）
+    if data_changed:
+        generated_dt = datetime.strptime(
+            payload["meta"]["generated_at"], "%Y-%m-%dT%H:%M:%SZ"
+        ).replace(tzinfo=timezone.utc)
+        beijing_dt = generated_dt.astimezone(BEIJING_TZ)
+        try:
+            backup_legacy(raw_pages, beijing_dt)
+        except Exception as exc:  # noqa: BLE001 - 备份失败不应影响主数据产出
+            print(f"[WARN] 论坛内容备份失败（不影响数据更新）: {exc}", file=sys.stderr)
+    else:
+        print("[INFO] 数据无变化，跳过论坛内容备份。", file=sys.stderr)
+
     print(f"[INFO] data_changed={str(data_changed).lower()}", file=sys.stderr)
     return 0
 

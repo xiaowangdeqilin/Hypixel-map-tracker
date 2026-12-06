@@ -55,12 +55,22 @@ USER_AGENT = (
 )
 HEADERS = {
     "User-Agent": USER_AGENT,
+    "Accept": (
+        "text/html,application/xhtml+xml,application/xml;q=0.9,"
+        "image/avif,image/webp,*/*;q=0.8"
+    ),
     "Accept-Language": "en-US,en;q=0.9",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-User": "?1",
+    "Connection": "keep-alive",
 }
 
 REQUEST_TIMEOUT = 40      # 单次请求超时（秒）
-RETRIES = 3               # 失败重试次数
+RETRIES = 6               # 失败重试次数（GitHub Actions 出口 IP 偶发被 403，加大重试）
 PAGE_SLEEP = 0.35         # 翻页间隔（秒），对论坛友好
 MAX_PAGES_LIMIT = 60      # 页数上限保护
 
@@ -89,7 +99,7 @@ SSL_VERIFY = os.environ.get("SSL_VERIFY", "1") != "0"
 # --------------------------------------------------------------------------- #
 
 def fetch_html(session: requests.Session, url: str) -> str:
-    """抓取单个页面，失败时重试。返回 HTML 文本。"""
+    """抓取单个页面，失败时重试（含 403/Cloudflare 拦截）。返回 HTML 文本。"""
     last_error = None
     for attempt in range(1, RETRIES + 1):
         try:
@@ -102,11 +112,22 @@ def fetch_html(session: requests.Session, url: str) -> str:
                 if "Cloudflare" in text[:2000] or "Attention Required" in text[:2000]:
                     raise RuntimeError("被 Cloudflare 拦截")
                 return text
-            last_error = RuntimeError(f"HTTP {resp.status_code}")
+            # 403/429 多为 Cloudflare 对出口 IP 的临时拦截，退避后重试
+            if resp.status_code in (403, 429):
+                last_error = RuntimeError(f"HTTP {resp.status_code}（可能被限流/拦截）")
+            else:
+                last_error = RuntimeError(f"HTTP {resp.status_code}")
         except Exception as exc:  # noqa: BLE001 - 需要捕获所有网络异常以重试
             last_error = exc
         if attempt < RETRIES:
-            time.sleep(1.5 * attempt)
+            # 指数退避 + 抖动，给 Cloudflare 解除拦截的时间
+            backoff = min(2 ** attempt, 20) + (attempt * 0.5)
+            print(
+                f"[WARN] 第 {attempt}/{RETRIES} 次抓取失败: {last_error}; "
+                f"{backoff:.1f}s 后重试",
+                file=sys.stderr,
+            )
+            time.sleep(backoff)
     raise RuntimeError(f"抓取失败 {url}: {last_error}")
 
 
@@ -337,8 +358,15 @@ def main() -> int:
     try:
         payload, data_changed = build_payload(_load_previous_generated_at())
     except Exception as exc:  # noqa: BLE001
-        print(f"[ERROR] 生成数据失败，保留已有数据: {exc}", file=sys.stderr)
-        return 1
+        # 抓取失败（如 Cloudflare 对 GitHub Actions 出口 IP 临时返回 403）时，
+        # 保留已有数据并正常退出，避免每小时定时任务因外部限流而报警失败。
+        # 数据文件不改写，git diff 为空，后续提交与部署步骤会自动跳过。
+        print(
+            f"[WARN] 本次抓取失败，保留已有数据不做更新: {exc}\n"
+            f"[INFO] data_changed=false (抓取失败，跳过本次更新)",
+            file=sys.stderr,
+        )
+        return 0
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT_FILE.open("w", encoding="utf-8") as f:

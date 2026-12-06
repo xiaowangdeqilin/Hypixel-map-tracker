@@ -125,6 +125,9 @@ api/maps.json  ──同步──▶  docs/maps.json
 | `actions/upload-pages-artifact` | v5.0.0 |
 | `actions/deploy-pages` | v5.0.1 |
 
+- **按需部署**：只有当地图数据真正发生变化（或手动触发）时才重新部署 Pages，避免每小时重复部署触发 GitHub Pages 的 `Deployment failed, try again later.` 瞬态故障
+- **失败兜底**：`deploy-pages` 失败时会自动等待并重试一次；抓取阶段若遇到论坛返回 `403`（Cloudflare 对 Actions 出口 IP 的临时拦截），脚本会保留已有数据并正常退出，不产生无意义提交，也不会让工作流报警失败
+
 > 说明：GitHub 的定时任务在平台高负载时可能延迟数分钟，属正常现象。若仓库连续 60 天无提交活动，GitHub 会暂停所有定时任务——本项目已通过下方「仓库保活」机制自动规避此问题。
 
 ## 仓库保活

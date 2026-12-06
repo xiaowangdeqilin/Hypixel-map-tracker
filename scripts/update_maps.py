@@ -276,16 +276,50 @@ def parse_game(game_id: str, cfg: dict, session: requests.Session) -> dict:
 # 主流程
 # --------------------------------------------------------------------------- #
 
-def build_payload() -> dict:
+def _load_previous_generated_at() -> str | None:
+    """读取现有 API 文件的 generated_at，用于数据无变化时保持文件稳定。"""
+    try:
+        with OUTPUT_FILE.open("r", encoding="utf-8") as f:
+            old = json.load(f)
+        return old.get("meta", {}).get("generated_at")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def build_payload(previous_generated_at: str | None = None) -> tuple[dict, bool]:
+    """构建数据载荷。
+
+    返回 (payload, data_changed)：
+      - data_changed 表示 games 数据相较现有文件是否发生实质变化。
+      - 数据无变化时沿用旧的 generated_at，保证输出文件字节稳定，
+        从而让 git diff 为空，避免每小时产生无意义的提交与 Pages 部署。
+    """
     session = requests.Session()
     games = []
     for game_id, cfg in SOURCES.items():
         print(f"[INFO] 正在抓取 {cfg['name']} ...", file=sys.stderr)
         games.append(parse_game(game_id, cfg, session))
 
-    return {
+    # 与现有文件比对 games 部分，判断数据是否实质变化
+    data_changed = True
+    if previous_generated_at is not None:
+        try:
+            with OUTPUT_FILE.open("r", encoding="utf-8") as f:
+                old_payload = json.load(f)
+            if old_payload.get("games") == games:
+                data_changed = False
+        except (OSError, ValueError, AttributeError):
+            pass
+
+    generated_at = (
+        datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if data_changed or previous_generated_at is None
+        else previous_generated_at
+    )
+
+    payload = {
         "meta": {
-            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "generated_at": generated_at,
             "description": "Hypixel Bed Wars / SkyWars 地图轮换状态数据源",
             "sources": {gid: cfg["url"] for gid, cfg in SOURCES.items()},
             "legend": {
@@ -296,11 +330,12 @@ def build_payload() -> dict:
         },
         "games": games,
     }
+    return payload, data_changed
 
 
 def main() -> int:
     try:
-        payload = build_payload()
+        payload, data_changed = build_payload(_load_previous_generated_at())
     except Exception as exc:  # noqa: BLE001
         print(f"[ERROR] 生成数据失败，保留已有数据: {exc}", file=sys.stderr)
         return 1
@@ -317,6 +352,7 @@ def main() -> int:
             file=sys.stderr,
         )
     print(f"[OK] 已写入 {OUTPUT_FILE}", file=sys.stderr)
+    print(f"[INFO] data_changed={str(data_changed).lower()}", file=sys.stderr)
     return 0
 
 

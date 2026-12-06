@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: 检出仓库
         uses: actions/checkout@v7.0.1
@@ -53,16 +53,19 @@ jobs:
         run: cp api/maps.json docs/maps.json
 
       - name: 提交数据更新
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add api/maps.json docs/maps.json
           if git diff --cached --quiet; then
             echo "数据无变化，跳过提交。"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             STAMP="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             git commit -m "chore: 自动更新地图轮换数据 [$STAMP]"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: 配置 GitHub Pages
@@ -72,11 +75,47 @@ jobs:
           # 免去手动在 Settings → Pages 中切换构建来源的步骤。
           enablement: true
 
+      # 只有数据真正变化、或手动触发时才重新部署。此前每小时固定部署一次，
+      # 高频部署易触发 GitHub Pages 的 "Deployment failed, try again later."
+      # 服务端瞬态故障；数据无变化时跳过部署可从根源上消除该问题。
+      - name: 判断是否需要部署
+        id: gate
+        run: |
+          if [ "${{ steps.commit.outputs.changed }}" = "true" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "本次需要部署 Pages。"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "数据无变化且非手动触发，跳过 Pages 部署。"
+          fi
+
       - name: 上传页面产物
+        if: steps.gate.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: docs
 
+      # deploy-pages 偶发返回 "Deployment failed, try again later."（GitHub 服务端
+      # 瞬态故障）。用 continue-on-error 兜底，失败时等待后重试一次；两次均失败
+      # 才让 job 真正失败，避免偶发抖动导致工作流报警。
       - name: 部署到 GitHub Pages
         id: deployment
+        if: steps.gate.outputs.deploy == 'true'
+        continue-on-error: true
         uses: actions/deploy-pages@v5.0.1
+
+      - name: 部署失败则等待后重试
+        if: steps.gate.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - name: 重试部署到 GitHub Pages
+        id: deployment_retry
+        if: steps.gate.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5.0.1
+
+      - name: 确认部署结果
+        if: steps.gate.outputs.deploy == 'true' && steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome != 'success'
+        run: |
+          echo "::error::GitHub Pages 部署两次均失败（服务端瞬态故障），本次跳过。"
+          exit 1
